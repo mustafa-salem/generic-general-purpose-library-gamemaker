@@ -1,25 +1,72 @@
-import { Component } from "@gamemaker/Component";
-import { Transform } from "@gamemaker/Transform";
+import { Component } from "@gamemaker/game-objects/Component";
+import { Transform } from "@gamemaker/game-objects/Transform";
+import { RoomInstance } from "@gamemaker/rooms/RoomInstance";
 
 // instance_exists
 
 /**
  * 
-*/
+ */
 export class GameObject {
+
+    /**
+     * Creates a game object instance with an instance of the provided component attached.
+     * @returns The attached component instance.
+     */
+    public static instantiate<T extends Component>(component: { new(): T }): T {
+        return new component();
+    }
+
+    /**
+     * Destroys an instance. The rest of the current event will still be executed, so use return to not do that.
+     * **NOTE:** Triggers the `Destroy Event` and then the `Clean Up Event`
+     */
+    public static destroy(gameObject: GameObject): void {
+        // TODO
+    }
     
     public static instanceExists<T extends Component>(component: { new(): T }): boolean {
         return false;
     }
-
-    public static findInstance() {
+    
+    public static findInstance(component: Component) {
         
     }
-
+    
     public static findInstances<T extends Component>(component: { new(): T }): T[] {
         return [];
     }
 
+    constructor() {
+
+    }
+
+    /**
+     * Attach a component to the game object. 
+     * @param component 
+     * @returns The attached component instance.
+     */
+    public attachComponent<T extends Component>(component: { new(): T }): T {
+        return new component();
+    }
+
+    /**
+     * Detach a component from the game object. 
+     * @param component 
+     */
+    public detachComponent(component: Component) {
+
+    }
+
+    /**
+     * 
+     * @param component 
+     * @returns 
+     */
+    public findComponent<T extends Component>(component: { new(): T }): T {
+        return new component();
+    }
+    
     /// `parameters.instance` The 'Object Instance' to target.
     /// y_position
     /// @param {Struct} parameters The struct containing the arguments to pass to the function.
@@ -30,30 +77,12 @@ export class GameObject {
         _object_instance.depth = 8000 - room_height / 2 + _object_instance.y + _object_instance.sprite_height - _object_instance.sprite_yoffset
     }
 
-    /**
-     * Creates a game object instance with an instance of the provided component attached.
-     * @returns The attached component instance.
-     */
-    public static instantiate<T extends Component>(component: { new(): T }): T {
-        return new component();
-    }
-
-    /// This function is used to destroy construct instances.
-    /// **NOTE:** Triggers the `Destroy Event` and then the `Clean Up Event`
-    /// ---
-    /// `parameters.instance`
-    /// @param {Struct} parameters
-    /// @returns {Undefined}
-
-    /**
-     * Destroys an instance. The rest of the current event will still be executed, so use return to not do that.
-     */
-    public static destroy(gameObject: GameObject): void {
-        // TODO
-    }
+    #name: string = "";
 
     /** The name of the game object. */
-    public name: string = "";
+    public get name(): string {
+        return this.#name;
+    }
 
     #parent: GameObject | null = null;
 
@@ -99,7 +128,7 @@ export class GameObject {
     /**
      * The room that contains this GameObject.
      */
-    public get room() {
+    public get room(): RoomInstance {
         return;
     }
 
@@ -114,14 +143,6 @@ export class GameObject {
     
     public get transform(): Transform {
         return this.#transform;
-    }
-
-    public attachComponent<T extends Component>(component: { new(): T }): T {
-        return new component();
-    }
-
-    public findComponent<T extends Component>(component: { new(): T }): T {
-        return new component();
     }
     
 }

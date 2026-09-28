@@ -1,6 +1,9 @@
-import { GameObject } from "./GameObject";
-import { Transform } from "./Transform";
+import { GameObject } from "@gamemaker/game-objects/GameObject";
+import { Transform } from "@gamemaker/game-objects/Transform";
 
+/**
+ * 
+ */
 export abstract class Component {
  
     #gameObject: GameObject;

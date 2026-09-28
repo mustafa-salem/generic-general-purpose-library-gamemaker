@@ -1,51 +1,19 @@
-import { GameObject } from "@gamemaker/game-objects/GameObject";
-import { MonoBehaviour } from "@gamemaker/game-objects/MonoBehaviour";
 
-/// If possible, resolves a value to an instance of `GameMakerConstruct`; otherwise, returns `undefined`.
-/// @param {Any} argument0 The value to resolve.
-/// @returns {Struct.GameMakerConstruct|Undefined}
+/*
+
+construct_object
+gamemaker_constructinstance_set_visible
+gamemaker_constructinstance_set_creationcode
+gamemaker_construct_set_constructor
+
+*/
+
 function gamemaker_construct(argument0) {
     static __context = __gamemaker_construct_context();
     return __context["constructs"][argument0];
 }
 
-/// collision_get_collidees
-
-/// gamemaker_construct_get_eventmethod({ construct : "obj_laserscythe" })
-
-// gamemaker_construct_get_eventmethod({ construct : "regular_bullet_object", event: "Create Event" })
-
-/// 
-/// @param {type} object
-/// @param {type} callable
-/// @returns {type}
-function gamemaker_construct_set_constructor(parameters = {}) {
-    return _return
-}
-
-/// 
-/// @param {type} parameter_name
-/// @returns {type}
-function gamemaker_construct_get_eventmethod(parameters = {}) {
-    return _return
-}
-
-/// This function is used to get an array of all instances of constructs that
-/// pass a predicate.
-/// @param {Struct} parameters
-/// @param {all|string|struct|Array<string|struct>} parameters.construct
-/// The constructs of which to return their instances.
-/// @param {callable} [parameters.predicate]
-/// As argument0 { array, element, index } will be passed to this callable and
-/// it must return a boolean to determine whether to return the element.
-/// @returns {Array<struct>}
-function gamemaker_construct_get_instances(parameters) {
-    return _return
-}
-
 class GameMakerConstruct {
-
-    this["#parent"] = undefined;
 
     /// This function is used to get count of all instances of a construct.
     public get instancecount(): number {
@@ -74,29 +42,15 @@ class GameMakerConstruct {
         return _instance
     }
 
-    /// 
-    /// @param {Struct} parameters
-    /// The struct containing the arguments to pass to the function.
-    /// @param {type} parameters.name
-    /// @returns {any}
     static get_variable(parameters = {}) {
         return _return
     }
 
-    /// 
-    /// @param {Struct} parameters
-    /// The struct containing the arguments to pass to the function.
-    /// @param {type} parameters.name
-    /// @param {type} parameters.value
-    /// @param {type} parameters.expression
-    /// @returns {Struct} this
     static set_variable(parameters = {}) {
         return _return
     }
 
-     */
     /// Events
-     */
     private.eventhandlers = get_construct().private.eventhandlers
 
     trigger_event    = method(this, eventtarget_trigger_event)
@@ -105,92 +59,6 @@ class GameMakerConstruct {
     
 }
 
-/**
- * Construct Object
- */
-gamemaker_object(construct_object)
-protected override "Create Event"(): void {
-    if (!variable_instance_exists(this, "construct_instance")) {
-        construct_instance = myconstructor()
-    }
-    execute_parentevent(argument0)
-}
-
-protected override "Destroy Event"(): void {
-    construct_instance.trigger_event("Destroy Event");
-    execute_parentevent(argument0)
-}
-
-protected override "Clean Up Event"(): void {
-    construct_instance.trigger_event("Clean Up Event");
-    execute_parentevent(argument0)
-}
-
-protected override "Step Event"(): void {
-    construct_instance.trigger_event("Step Event");
-    execute_parentevent(argument0)
-}})
-
-/// <description>
-/// ---
-/// @param {type} name description
-/// @returns {type} description
-function gamemaker_constructinstance_get_object_instance(parameters = {}) {
-    return _return
-}
-
-/// <description>
-/// ---
-/// @param {type} name description
-/// @returns {type} description
-function gamemaker_constructinstance_get_object_instance_handle(parameters = {}) {
-    return _return
-}
-
-/// <description>
-/// ---
-/// `collidee`
-/// ---
-/// @param {type} name description
-/// @returns {Undefined} description
-function gamemaker_constructinstance_collision(parameters = {}) {
-    return undefined
-}
-
-/// Makes instances not exist non-destructively.
-/// **NOTE:** Triggers `Clean Up Event`
-/// ---
-/// @param {type} instance
-/// @returns {Undefined}
-function gamemaker_constructinstance_cleanup(parameters = {}) {
-    return undefined
-}
-
-/// <description>
-/// ---
-/// @param {type} name description
-/// @returns {type} description
-function gamemaker_constructinstance_execute_parentevent(parameters = {}) {
-    return _return
-}
-
-/// <description>
-/// ---
-/// `parameters.instance`
-/// @param {Struct} parameters The struct containing the arguments to pass to the function.
-/// @returns {type}
-function gamemaker_constructinstance_get(parameters = {}) {
-    return _return
-}
-
-/// <description>
-/// ---
-/// `parameters.x`
-/// `parameters.y`
-/// `parameters.duration_seconds`
-/// @param {Struct} parameters The struct containing the arguments to pass to the function.
-/// @returns {type}
-/// .movetowards_position()
 function gamemaker_constructinstance_movetowards_position(parameters = {}) {
     var _instance = gamemaker_object_instantiate(x, y, obj_move_to_point)
     _instance.target = id
@@ -266,40 +134,6 @@ export class obj_move_to_point extends MonoBehaviour {
     
 }
 
-/// <description>
-/// ---
-/// `instance`
-/// `callable`
-/// @returns {type}
-function gamemaker_constructinstance_set_creationcode(parameters = {}) {
-    return _return
-}
-
-/// <description>
-/// ---
-/// `parameters.instance`
-/// `[parameters.x]`
-/// `[parameters.y]`
-/// @param {Struct} parameters
-/// @returns {Undefined}
-function gamemaker_constructinstance_set_position(parameters) {
-    return;
-}
-
-/// <description>
-/// ---
-/// `instance`
-/// `visible` {Bool}
-/// @returns {Undefined}
-function gamemaker_constructinstance_set_visible(parameters = {}) {
-    return undefined
-}
-
-/// 
-/// @param {type} parameter_name
-/// <parameter_description>
-///
-/// @returns {Struct|Undefined}
 function gamemaker_constructinstance_reconfigure(parameters = {}) {
     var _instances = <expression>
     for (let i = 0; i < _instances.length; i++) {
@@ -308,18 +142,7 @@ function gamemaker_constructinstance_reconfigure(parameters = {}) {
     }
 }
 
-/// this.reconfigure = method(this, reconfigure)
-
 class GameMakerConstructInstance {
-
-    /// @type {Struct}
-    ///
-    this.private = {}
-
-    /// <description>
-    this.collision() {
-
-    }
 
     /// <description>
     this.get_object_instance = gamemaker_constructinstance_get_object_instance
@@ -333,63 +156,33 @@ class GameMakerConstructInstance {
         return this
     }
 
-     */
-    /// Tags
-     */
-
-    /// <description>
-    /// @returns {Array<String>}
     static get_tags() {
         var _tags = private.tags
         return _tags
     }
 
-    /// <description>
-    /// @param {Struct} parameters The struct containing the arguments to pass to the function.
-    /// @param {Array<String>} parameters.tags
-    /// @returns {Struct.GameMakerConstructInstance} this
     static set_tags(parameters = {}) {
         return this
     }
 
-    /// <description>
-    /// @param {Struct} parameters The struct containing the arguments to pass to the function.
-    /// @param {Array<String>} parameters.tags
-    /// @returns {Struct.GameMakerConstructInstance} this
     static add_tags(parameters = {}) {
         return this
     }
 
-    /// <description>
-    /// @param {Struct} parameters The struct containing the arguments to pass to the function.
-    /// @param {Array<String>} parameters.tags
-    /// @returns {Struct.GameMakerConstructInstance} this
     static remove_tags(parameters = {}) {
         return this
     }
 
-    /// <description>
-    /// @param {Struct} parameters The struct containing the arguments to pass to the function.
-    /// @param {Array<String>} parameters.tags
-    /// @returns {Bool}
     static has_tags(parameters = {}) {
         var _has_tags = false
         return _has_tags
     }
 
-    /// <description>
-    /// @param {Struct} parameters The struct containing the arguments to pass to the function.
-    /// @param {Array<String>} parameters.tags
-    /// @returns {Bool}
     static hasany_tag(parameters = {}) {
         var _hasany_tag = false
         return _hasany_tag
     }
 
-    /// <description>
-    /// @param {Struct} parameters The struct containing the arguments to pass to the function.
-    /// @param {Array<String>} parameters.tags
-    /// @returns {Real}
     static get_tagcount(parameters = {}) {
         var _tagcount = 0
         return _tagcount

@@ -26,34 +26,34 @@
 
 "No matter if an event has sub-events or not, its "default" event is always referred to by event number 0."
 
-| Name | `event_type` `event_number` | Filename |  |
+| Name | `event_type` `event_number` | Filename |
 | - | - | - | - |
-| `Create Event` | `ev_create` `0` | `Create_0.gml` | |
-| `Destroy Event` | `ev_destroy` `0` | `Destroy_0.gml` | |
-| `Clean Up Event` | `ev_cleanup` `0` | `CleanUp_0.gml` | |
-| `Step Event` | `ev_step` `ev_step_normal` | `Step_0.gml` | |
-| `Begin Step Event` | `ev_step` `ev_step_begin` | `Step_1.gml` | |
-| `End Step Event` | `ev_step` `ev_step_end` | `Step_2.gml` | |
-| `Alarm {0..11} Event` | `ev_alarm` `{0..11}` | `Alarm_{0..11}.gml` | |
-| `Draw Event` | `ev_draw` `ev_draw_normal` | `Draw_0.gml` | `draw_event` |
-| `Draw GUI Event` | `ev_draw` `ev_gui` | | `"draw_gui_event"` |
-| `Draw Begin Event` | `ev_draw` `ev_draw_begin` | | `"draw_begin_event"` |
-| `Draw End Event` | `ev_draw` `ev_draw_end` | | `"draw_end_event"` |
-| `Draw GUI Begin Event` | `ev_draw` `ev_gui_begin` | |  "draw_gui_begin_event" |
-| `Draw GUI End Event` | `ev_draw` `ev_gui_end` | | `"draw_gui_end_event"` |
-| `Pre-Draw Event` | `ev_draw` `ev_draw_pre` | | `"pre_draw_event"` |
-| `Post-Draw Event` | `ev_draw` `ev_draw_post` | | `"post_draw_event"` |
-| `Collision Event <>` | `ev_collision` `index of the object to check.` | | `collision_event` |
-| `Outside Room Event` | `ev_other` `ev_outside` | | `` |
-| `Intersect Boundary Event` | `ev_other` `ev_boundary` | | `` |
-| `Outside View Event` | `ev_other` `ev_outside_view0...7` | | `` |
-| `Intersect View Boundary Event` | `ev_other` `ev_boundary_view0...7` | | `` |
-| `Game Start Event`| `ev_other` `ev_game_start` | | `"game_start_event"` |
-| `Game End Event` | `ev_other` `ev_game_end` | | "game_end_event" |
-| `Room Start Event` | `ev_other` `ev_room_start` | | `` |
-| `Room End Event` | `ev_other` `ev_room_end` | | `` |
-| `Path Ended Event` | `ev_other` `ev_end_of_path` | | `` |
-| `Broadcast Message Event` | `ev_other` `ev_broadcast_message` | | `` |
+| `Create Event` | `ev_create` `0` | `Create_0.gml` |
+| `Destroy Event` | `ev_destroy` `0` | `Destroy_0.gml` |
+| `Clean Up Event` | `ev_cleanup` `0` | `CleanUp_0.gml` |
+| `Step Event` | `ev_step` `ev_step_normal` | `Step_0.gml` |
+| `Begin Step Event` | `ev_step` `ev_step_begin` | `Step_1.gml` |
+| `End Step Event` | `ev_step` `ev_step_end` | `Step_2.gml` |
+| `Alarm {0..11} Event` | `ev_alarm` `{0..11}` | `Alarm_{0..11}.gml` |
+| `Draw Event` | `ev_draw` `ev_draw_normal` | `Draw_0.gml` |
+| `Draw GUI Event` | `ev_draw` `ev_gui` | |
+| `Draw Begin Event` | `ev_draw` `ev_draw_begin` | |
+| `Draw End Event` | `ev_draw` `ev_draw_end` | |
+| `Draw GUI Begin Event` | `ev_draw` `ev_gui_begin` | |
+| `Draw GUI End Event` | `ev_draw` `ev_gui_end` | |
+| `Pre-Draw Event` | `ev_draw` `ev_draw_pre` | |
+| `Post-Draw Event` | `ev_draw` `ev_draw_post` | |
+| `Collision Event <>` | `ev_collision` `index of the object to check.` | |
+| `Outside Room Event` | `ev_other` `ev_outside` | |
+| `Intersect Boundary Event` | `ev_other` `ev_boundary` | |
+| `Outside View Event` | `ev_other` `ev_outside_view0...7` | |
+| `Intersect View Boundary Event` | `ev_other` `ev_boundary_view0...7` | |
+| `Game Start Event`| `ev_other` `ev_game_start` | |
+| `Game End Event` | `ev_other` `ev_game_end` | |
+| `Room Start Event` | `ev_other` `ev_room_start` | |
+| `Room End Event` | `ev_other` `ev_room_end` | |
+| `Path Ended Event` | `ev_other` `ev_end_of_path` | |
+| `Broadcast Message Event` | `ev_other` `ev_broadcast_message` | |
 | `User Event {0..15}` | `ev_other` `ev_user{0..15}` | `Other_{10..25}.gml` |
 
 [0, 15]

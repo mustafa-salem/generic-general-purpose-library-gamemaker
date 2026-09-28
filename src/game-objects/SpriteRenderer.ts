@@ -24,7 +24,7 @@ export class SpriteRenderer extends MonoBehaviour {
 
     }
 
-    public set sprite(sprite): SpriteAsset {
+    public set sprite(sprite) {
         
     }
 

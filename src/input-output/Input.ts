@@ -200,24 +200,6 @@ function gamemaker_input_get_direction_degrees() {
 
 #macro DEFAULT_FILEPATH_SYSTEM_CONFIG_INPUT_GENERIC "controls.json"
 
-class InputControllerGeneric {
-
-    static private = {
-        system_config : {
-            default_filepath : DEFAULT_FILEPATH_SYSTEM_CONFIG_INPUT_GENERIC,
-        },
-    }
-
-}
-
-class InputController() : InputControllerGeneric {
-
-    static game_start_event() {
-        import_system_config()
-    }
-
-}
-
 /*
 
 load_controls_config()
@@ -305,17 +287,6 @@ function scr_gamepad_check_pressed_any()
         }
     }
     return button_pressed;
-}
-
-
-new InputController()
-
-class InputController() : InputControllerGeneric {
-
-    static game_start_event() {
-        import_system_config()
-    }
-
 }
 
 /*

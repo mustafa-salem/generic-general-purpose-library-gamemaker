@@ -1,14 +1,5 @@
-class YarnSpinner {
+export class YarnSpinner {
 
-}
-
-/// 
-/// @param {type} parameter_name
-/// <parameter_description>
-///
-/// @returns {type}
-function yarnspinner_add_function(parameters = {}) {
-    return _return
 }
 
 /// This function is used to link YarnScript functions/commands to a GML function.
@@ -19,8 +10,8 @@ function yarnspinner_add_function(parameters = {}) {
 /// NOTE: The GML function should only return a boolean, number, string or undefined.
 ///
 /// NOTE: This action SHOULD NOT be performed after YarnScript sources were loaded.
-/**
- * @param {string} name
+///
+/// @param {string} name
 /// The name used to refer to the function/command in YarnScript.
 ///
 /// @param {callable} callable
@@ -28,7 +19,7 @@ function yarnspinner_add_function(parameters = {}) {
 /// @returns {Bool}
 /// Whether the function was added successfully.
 function yarnspinner_define_function(parameters) {
-    return ChatterboxAddFunction(parameters.name, parameters.callable)
+    return ChatterboxAddFunction(parameters.name, parameters.callable);
 }
 
 /// This function is used to create an instance of 'Struct.DialogueRunner'.

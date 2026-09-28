@@ -158,7 +158,7 @@ function scr_draw_circle_width_qb(argument0, argument1, argument2, argument3, ar
     var steps = argument4
     var h = (width / 2)
     draw_primitive_begin(4)
-    for (let i = 0; i < steps; i += 1) {
+    for (let i = 0; i < steps; i++) {
         draw_vertex((xx + lengthdir_x((radius - h), ((360 * i) / steps))), (yy + lengthdir_y((radius - h), ((360 * i) / steps))))
         draw_vertex((xx + lengthdir_x((radius + h), ((360 * i) / steps))), (yy + lengthdir_y((radius + h), ((360 * i) / steps))))
         draw_vertex((xx + lengthdir_x((radius + h), ((360 * (i + 1)) / steps))), (yy + lengthdir_y((radius + h), ((360 * (i + 1)) / steps))))
@@ -176,7 +176,7 @@ function scr_draw_circle_width_radius(argument0, argument1, argument2, argument3
     var inner_radius = Math.max(argument3, 0)
     var steps = argument4
     draw_primitive_begin(4)
-    for (let i = 0; i < steps; i += 1) {
+    for (let i = 0; i < steps; i++) {
         draw_vertex((xx + lengthdir_x(inner_radius, ((360 * i) / steps))), (yy + lengthdir_y(inner_radius, ((360 * i) / steps))))
         draw_vertex((xx + lengthdir_x(radius, ((360 * i) / steps))), (yy + lengthdir_y(radius, ((360 * i) / steps))))
         draw_vertex((xx + lengthdir_x(radius, ((360 * (i + 1)) / steps))), (yy + lengthdir_y(radius, ((360 * (i + 1)) / steps))))

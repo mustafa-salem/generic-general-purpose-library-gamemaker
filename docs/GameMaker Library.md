@@ -31,9 +31,6 @@ something_functions_generic    : file contains script functions for <something>
 
 ## Object Events
 
-`gamemaker_object_get_eventmethod`
-`gamemaker_construct_get_eventmethod`
-
 gamemaker_object_instance_execute_parentevent
 
 execute_event

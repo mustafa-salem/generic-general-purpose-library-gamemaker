@@ -1,10 +1,10 @@
-import { Component } from "./Component";
-import { Coroutine } from "./Coroutine";
+import { Behaviour } from "@gamemaker/game-objects/Behaviour";
+import { Coroutine } from "@gamemaker/game-objects/Coroutine";
 
 /**
  * 
  */
-export abstract class MonoBehaviour extends Component {
+export abstract class MonoBehaviour extends Behaviour {
 
     protected "Create Event"?(): void;
     protected "Destroy Event"?(): void;

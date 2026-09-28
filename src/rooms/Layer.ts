@@ -1,30 +1,21 @@
-function gamemaker_layer(argument0) {
-
+function gamemaker_layer() {
+    layer_get_id()
 }
 
-function gamemaker_layer_exists(parameters) {
+function gamemaker_layer_exists() {
     return layer_exists(parameters.layer)
 }
 
-
-function gamemaker_layer_get_elements(parameters) {
-    return layer_get_all_elements(parameters.layer)
-}
-
-/// 
-/// @param {type} parameter_name
-/// @returns {type}
-function gamemaker_layer_create(parameters = {}) {
+function gamemaker_layer_create() {
     layer_create(depth, [name])
-    return undefined
 }
 
-/// 
-/// @param {type} parameter_name
-/// @returns {type}
-function gamemaker_layer_destroy(parameters) {
+function gamemaker_layer_destroy() {
     layer_destroy(layer_id)
-    return undefined
+}
+
+function gamemaker_layer_get_elements() {
+    return layer_get_all_elements(parameters.layer)
 }
 
 function gamemaker_layer_set_targetroom() {
@@ -40,5 +31,14 @@ export class Layer {
     /// get_elements
 
     /// get_objectinstances
+
+    /** */
+    public get isVisible(): boolean {
+        return layer_get_visible();
+    }
+
+    public set isVisible(visible: boolean) {
+        layer_set_visible();
+    }
 
 }

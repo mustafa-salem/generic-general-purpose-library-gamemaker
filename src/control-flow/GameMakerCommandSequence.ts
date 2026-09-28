@@ -623,7 +623,7 @@ function scr_cutscene_commands() {
         if (command_arg1[i] == "volume") { gamemaker_sound_set_gain(deltarune_get_overworldbgm(), command_arg2[i], command_arg3[i]) }
         if (command_arg1[i] == "pitch") { gamemaker_sound_set_pitch(deltarune_get_overworldbgm(), command_arg2[i]) }
         if (command_arg1[i] == "pitchtime") { gamemaker_sound_set_pitch(deltarune_get_overworldbgm(), command_arg2[i], command_arg3[i]) }
-        if (command_arg1[i] == "loopsfx") { mysound = gamemaker_sound_play({ loop : true, sound: command_arg2[i]) }
+        if (command_arg1[i] == "loopsfx") { mysound = SoundAssetRegistry.lookup(command_arg2[i]).play(loop : true) }
         if (command_arg1[i] == "loopsfxpitch") { gamemaker_sound_set_pitch(mysound, command_arg2[i]) }
         if (command_arg1[i] == "loopsfxpitchtime") { gamemaker_sound_set_pitch(mysound, command_arg2[i], command_arg3[i]) }
         if (command_arg1[i] == "loopsfxstop") { gamemaker_sound_stop({ sound: mysound }) }

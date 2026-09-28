@@ -35,7 +35,6 @@ When an instance of a construct is to be created
 gamemaker_construct("");
 gamemaker_construct("").instantiate({ position: { x: _, y: _ } });
 gamemaker_construct("").instantiate({ position: { x: _, y: _ }, variables: { } });
-gamemaker_construct("").instantiate({ layer: gamemaker_layer(""), position: { x: _, y: _ } });
 ```
 
 When something is to destroy itself
@@ -46,7 +45,7 @@ return undefined;
 
 When a sound is to be played
 ```
-gamemaker_sound_play({ sound: snd_bell })
+SoundAssetRegistry.lookup(snd_bell).play()
 ```
 
 ### Text
