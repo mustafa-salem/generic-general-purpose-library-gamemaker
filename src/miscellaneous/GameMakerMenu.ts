@@ -73,7 +73,7 @@ class Menu {
     on_last_page(_index) { return (page(_index) == last_page()) }
 
     // RETURNS TOTAL NUMBER OF ENTRIES
-    entry_count() { print_debug_callstack("Menu.entry must be overwritten") }
+    entry_count() {  }
     // RETURNS NUMBER OF ENTRIES CURRENTLY VISIBLE
     visible_entry_count() {  Math.min(max_visible_entry_count(), entry_count() - (page_size() * (page_count() - 1))) }
 
@@ -90,7 +90,7 @@ class Menu {
 
     // RETRIEVES ONE ENTRY
     // NOTE: MUST BE OVERWRITTEN IN INSTANCE
-    entry(_index) { print_debug_callstack("Menu.entry must be overwritten") }
+    entry(_index) { }
     // RETRIEVES ALL ENTRIES
     entries() {
         var _entry_count = entry_count()

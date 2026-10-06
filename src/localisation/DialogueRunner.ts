@@ -9,4 +9,11 @@ export class DialogueRunner extends MonoBehaviour {
      */
     public startNode: string = "Start";
 
+    /**
+     * 
+     */
+    public attachCommandHandler(name: string, handler: Function): void {
+
+    }
+
 }

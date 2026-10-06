@@ -516,7 +516,7 @@ function scr_cutscene_commands() {
         } else {
             var __commandtarget = command_arg1[i]
             var __commandscript = command_arg2[i]
-            for (const instance of GameObject.findInstances(obj_script_delayed)) {
+            for (const instance of Component.findInstances(obj_script_delayed)) {
                 if (script == __commandscript and target == __commandtarget) {
                     alarm[0] = -5
                     max_time = -300
@@ -662,7 +662,7 @@ function scr_cutscene_commands() {
     if (_c == "panobj") {
         scr_pan_to_obj(command_arg1[i], command_arg2[i])
         if (instant) {
-            for (const instance of GameObject.findInstances(obj_panner)) {
+            for (const instance of Component.findInstances(obj_panner)) {
                 Application.standardCamera.set_viewposition({ x: finalx, y: finaly })
                 GameObject.destroy(this.gameObject);
             }

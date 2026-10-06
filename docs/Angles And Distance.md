@@ -21,10 +21,10 @@
 | - | - |
 | `distance_to_object()` | `` |
 | `distance_to_point()` | `` |
-| `lengthdir_x()` | `` |
-| `lengthdir_y()` | `` |
-| `point_distance()` | `` |
-| `point_distance_3d()` | `` |
+| `lengthdir_x()` | `Vector3.fromPolar().x` |
+| `lengthdir_y()` | `Vector3.fromPolar().y` |
+| `point_distance()` | `Vector3.distance` |
+| `point_distance_3d()` | `Vector3.distance` |
 
 | GameMaker Language | TypeScript |
 | - | - |

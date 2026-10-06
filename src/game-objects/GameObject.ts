@@ -18,63 +18,17 @@ export class GameObject {
     }
 
     /**
-     * Destroys an instance. The rest of the current event will still be executed, so use return to not do that.
-     * **NOTE:** Triggers the `Destroy Event` and then the `Clean Up Event`
+     * Destroys a `GameObject`.
+     * @note Triggers the `Destroy Event` followed by the `Clean Up Event`.
+     * @note The rest of the current event will still be executed, so use return to not do that.
+     * @param gameObject The instance to destroy.
      */
     public static destroy(gameObject: GameObject): void {
-        // TODO
-    }
-    
-    public static instanceExists<T extends Component>(component: { new(): T }): boolean {
-        return false;
-    }
-    
-    public static findInstance(component: Component) {
-        
-    }
-    
-    public static findInstances<T extends Component>(component: { new(): T }): T[] {
-        return [];
+        instance_destroy();
     }
 
     constructor() {
 
-    }
-
-    /**
-     * Attach a component to the game object. 
-     * @param component 
-     * @returns The attached component instance.
-     */
-    public attachComponent<T extends Component>(component: { new(): T }): T {
-        return new component();
-    }
-
-    /**
-     * Detach a component from the game object. 
-     * @param component 
-     */
-    public detachComponent(component: Component) {
-
-    }
-
-    /**
-     * 
-     * @param component 
-     * @returns 
-     */
-    public findComponent<T extends Component>(component: { new(): T }): T {
-        return new component();
-    }
-    
-    /// `parameters.instance` The 'Object Instance' to target.
-    /// y_position
-    /// @param {Struct} parameters The struct containing the arguments to pass to the function.
-    /// The y position to use as a basis for the depth sorting algorithm.
-    public static depthsort(parameters) {
-        var _instance = parameters.instance;
-        var _object_instance = parameters.object_instance
-        _object_instance.depth = 8000 - room_height / 2 + _object_instance.y + _object_instance.sprite_height - _object_instance.sprite_yoffset
     }
 
     #name: string = "";
@@ -126,7 +80,7 @@ export class GameObject {
     }
 
     /**
-     * The room that contains this GameObject.
+     * The room that contains this game object.
      */
     public get room(): RoomInstance {
         return;
@@ -145,4 +99,49 @@ export class GameObject {
         return this.#transform;
     }
     
+
+    /**
+     * Attach a component to the game object. 
+     * @param component 
+     * @returns The attached component instance.
+     */
+    public attachComponent<T extends Component>(component: { new(): T }): T {
+        return new component();
+    }
+
+    /**
+     * Detach a component from the game object. 
+     * @param component 
+     */
+    public detachComponent(component: Component) {
+
+    }
+
+    /**
+     * 
+     * @param component 
+     * @returns 
+     */
+    public findComponent<T extends Component>(component: { new(): T }): T {
+        return new component();
+    }
+    
+    /// `parameters.instance` The 'Object Instance' to target.
+    /// y_position
+    /// @param {Struct} parameters The struct containing the arguments to pass to the function.
+    /// The y position to use as a basis for the depth sorting algorithm.
+    public static depthsort(parameters) {
+        var _instance = parameters.instance;
+        var _object_instance = parameters.object_instance
+        _object_instance.depth = 8000 - room_height / 2 + _object_instance.y + _object_instance.sprite_height - _object_instance.sprite_yoffset
+    }
+
+    /**
+     * Calls the method of the provided name on every attached MonoBehaviour.
+     * @param name The method to call.
+     */
+    public sendMessage(name: string): void {
+
+    }
+
 }

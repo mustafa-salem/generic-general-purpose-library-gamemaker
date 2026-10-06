@@ -51,7 +51,7 @@
 | `room_instance_add` | `` |
 | `room_instance_clear` | `` |
 | `room_width` `room_height` `room_set_width` `room_set_height` | `gamemaker_room_get_x_dimension` `.get_x_dimension` `gamemaker_room_get_y_dimension` `.get_y_dimension` `gamemaker_room_set_dimensions` `.set_dimensions` |
-| `room_persistent` `room_set_persistent` | `gamemaker_room_get_persistent` `.get_persistent` `gamemaker_room_set_persistent` `.set_persistent` |
+| `room_persistent` `room_set_persistent` | |
 | `room_set_view_enabled` | `` |
 | `room_get_viewport` `room_set_viewport` | `gamemaker_room_get_viewport` `.get_viewport` `gamemaker_room_set_viewport` `.set_viewport` |
 | `room_get_camera` `room_set_camera` | `gamemaker_room_get_camera` `.get_camera` `gamemaker_room_set_camera` `.set_camera` |

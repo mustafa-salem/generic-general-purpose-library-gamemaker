@@ -1,3 +1,6 @@
+/**
+ * 
+ */
 export class Vector3 {
 
     /** new Vector3(0, 0, 0) */
@@ -8,9 +11,9 @@ export class Vector3 {
     /**
      * Constructs a vector from polar coordinates.
      * @param radius 
-     * @param angle 
+     * @param angle in degrees
      * @returns 
-    */
+     */
     public static fromPolar(radius: number, angle: number): Vector3 {
        return new Vector3(0, 0, 0);
     }
@@ -21,10 +24,50 @@ export class Vector3 {
      * @param polarAngle 
      * @param azimuthalAngle 
      * @returns 
-    */
+     */
     public static fromSpherical(radialDistance: number, polarAngle: number, azimuthalAngle: number): Vector3 {
        return new Vector3(0, 0, 0);
     }
+    
+    /**
+     * {@link https://en.wikipedia.org/wiki/Euclidean_distance Euclidean Distance}
+     * @param a The first point.
+     * @param b The second point.
+     * @returns The distance between two three-dimensional points. Is always non-negative.
+     */
+    public static distance(a: Vector3, b: Vector3): number {
+        // return (a-b).magnitude;
+    }
+
+    /**
+     * {@link https://en.wikipedia.org/wiki/Dot_product Dot Product}
+     * @param a The first vector.
+     * @param b The second vector.
+     */
+    public static dot(a: Vector3, b: Vector3): number {
+
+    }
+
+    /**
+     * {@link https://en.wikipedia.org/wiki/Cross_product Cross Product}
+     * @param a The first vector.
+     * @param b The second vector.
+     */
+    public static cross(a: Vector3, b: Vector3): Vector3 {
+
+    }
+
+    public constructor(x: number, y: number, z: number) {
+        
+        this.#x = x;
+        this.#y = y;
+        this.#z = z;
+        
+    }
+    
+    #x: number = 0;
+    #y: number = 0;
+    #z: number = 0;
     
     public get x(): number {
         return this.#x;
@@ -49,17 +92,12 @@ export class Vector3 {
     public set z(y: number) {
         this.#y = y;
     }
-    
-    #x: number = 0;
-    #y: number = 0;
-    #z: number = 0;
 
-    public constructor(x: number, y: number, z: number) {
-        
-        this.#x = x;
-        this.#y = y;
-        this.#z = z;
-        
+    /**
+     * magnitude
+     */
+    public get magnitude(): number {
+
     }
 
 }

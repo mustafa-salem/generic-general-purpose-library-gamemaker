@@ -65,13 +65,13 @@ The image above shows the game window drawn in a browser, but for the other targ
 | GameMaker Language | TypeScript |
 | - | - |
 | `window_center();` | `Window.center()` |
-| `window_get_fullscreen();` | `Window.get_fullscreen();` |
-| `window_set_fullscreen(full);` | `Window.set_fullscreen` |
+| `window_get_fullscreen();` | `Window.fullscreen` |
+| `window_set_fullscreen(full);` | `Window.fullscreen` |
 | `window_minimise` | `Window.` |
 | `window_restore` | `Window.` |
-| `window_set_min_width` | `Window.` | `Window.minimumDimensions`
+| `window_set_min_width` | `Window.minimumDimensions` |
 | `window_set_min_height` | `Window.` |
-| `window_set_max_width` | `Window.` | `Window.set_maximum_dimensions`
+| `window_set_max_width` | `Window.maximumDimensions` |
 | `window_set_max_height` | `Window.` |
 | `window_get_x` | `Window.` |
 | `window_get_y` | `Window.` |

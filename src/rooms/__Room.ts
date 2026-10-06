@@ -75,54 +75,6 @@ function gamemaker_room_get_name(parameters) {
     return _return;
 }
 
-/// Checks whether the targeted room is persistent.
-/// ---
-/// `parameters.room` The room to target; it must be resolvable to a room.
-/// @param {Struct} parameters The struct containing the arguments to pass to the function.
-/// @returns {Bool}
-function gamemaker_room_get_persistent(parameters) {
-    if (argument_count != 1) {
-        throw new ArgumentCountError($"'argument_count' must be 1, but is {argument_count}.");
-    }
-    if (typeof(parameters) != "struct") {
-        throw new InvalidArgumentException($"'parameters' must be a struct, but is a {typeof(parameters)} (value: {parameters}).");
-    }
-    if (!struct_exists(parameters, "room")) {
-        throw new InvalidArgumentException("'parameters.room' must be passed.");
-    }
-    return _return
-}
-
-/// Sets whether the targeted room is persistent.
-/// **NOTE:** A persistent room, once visited, can only be made non-persistent from inside that room.
-/// ---
-/// `parameters.room` The room to target; it must be resolvable to a room.
-/// `parameters.persistent` Whether the targeted room should be persistent.
-/// @param {Struct} parameters The struct containing the arguments to pass to the function.
-/// @returns {Undefined}
-function gamemaker_room_set_persistent(room: object, persistent: boolean) {
-    if (argument_count != 1) {
-        throw new ArgumentCountError($"'argument_count' must be 1, but is {argument_count}.");
-    }
-    if (typeof(parameters) != "struct") {
-        throw new InvalidArgumentException($"'parameters' must be a struct, but is a {typeof(parameters)} (value: {parameters}).");
-    }
-    if (!struct_exists(parameters, "room")) {
-        throw new InvalidArgumentException("'parameters.room' must be passed.");
-    }
-    if (!struct_exists(parameters, "persistent")) {
-        throw ("`parameters.persistent` must be passed");
-    }
-    var _room       = parameters["room"];
-    var _persistent = parameters["persistent"];
-    if (_room == room) {
-        room_persistent = _persistent
-    } else {
-        room_set_persistent(_room, _persistent)
-    }
-    return;
-}
-
 /// Gets the x dimension of the targeted room, in pixels.
 /// ---
 /// `parameters.room` The room to target; it must be resolvable to a room.

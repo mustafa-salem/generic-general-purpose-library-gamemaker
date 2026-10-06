@@ -47,7 +47,7 @@ export class Surface {
     /**
      * 
      */
-    public destroy(surface: Surface): void {
+    public static destroy(surface: Surface): void {
         return;
     }
 

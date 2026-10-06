@@ -5,6 +5,19 @@ import { Layer } from "./Layer";
  */
 export class RoomInstance {
 
+    /**
+     * Whether the targeted room is persistent.
+     * **NOTE:** A persistent room, once visited, can only be made non-persistent from inside that room.
+     */
+    public get isPersistent(): boolean {
+        room_persistent;
+        room_set_persistent();
+    }
+
+    public set isPersistent(persistent: boolean) {
+    
+    }
+
     public get layers(): Layer[] {
         return layer_get_all();
     }
