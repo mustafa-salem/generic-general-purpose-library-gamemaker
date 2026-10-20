@@ -41,12 +41,22 @@ export class Transform {
         this.#scale = scale;
     }
 
+    /**
+     * {@link https://en.wikipedia.org/wiki/Translation_(geometry) Translation}
+     * moves the position of the transform relative to itself.
+     * @param translation The translation vector.
+     */
     public translate(translation: Vector3): void {
-        
+        this.position = Vector3.add(this.position, translation);
     }
 
-    public rotate(translation: Vector3): void {
-        
+    /**
+     * {@link https://en.wikipedia.org/wiki/Rotation_(mathematics) Rotation}
+     * Rotates the transform further.
+     * @param rotation 
+     */
+    public rotate(rotation: Vector3): void {
+        this.rotation = Vector3.add(this.rotation, rotation);
     }
 
 }

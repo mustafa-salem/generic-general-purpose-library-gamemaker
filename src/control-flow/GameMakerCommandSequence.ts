@@ -796,7 +796,7 @@ function scr_cutscene_commands() {
                 }
             }
         } if (_caterpillar_moved == 1) {
-            with (party_follower_object)
+            with (FollowerEntity)
                 scr_caterpillar_interpolate()
         }
     }

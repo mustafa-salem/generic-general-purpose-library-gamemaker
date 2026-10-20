@@ -9,6 +9,7 @@ export class Vector3 {
     }
     
     /**
+     * {@link https://en.wikipedia.org/wiki/Polar_coordinate_system Polar Coordinate System}
      * Constructs a vector from polar coordinates.
      * @param radius 
      * @param angle in degrees
@@ -19,6 +20,7 @@ export class Vector3 {
     }
     
     /**
+     * {@link https://en.wikipedia.org/wiki/Spherical_coordinate_system Spherical Coordinate System}
      * Constructs a vector from spherical coordinates.
      * @param radialDistance 
      * @param polarAngle 
@@ -27,6 +29,15 @@ export class Vector3 {
      */
     public static fromSpherical(radialDistance: number, polarAngle: number, azimuthalAngle: number): Vector3 {
        return new Vector3(0, 0, 0);
+    }
+
+    /**
+     * Vector Addition
+     * @param a 
+     * @param b 
+     */
+    public static add(a: Vector3, b: Vector3): Vector3 {
+        return new Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
     }
     
     /**
