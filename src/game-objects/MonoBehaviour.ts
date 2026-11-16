@@ -20,6 +20,11 @@ export abstract class MonoBehaviour extends Behaviour {
     protected "Draw GUI Event"?(): void;
     protected "Collision Event"?(other: object): void;
 
+    /**
+     * "Start Event" is called once, after its "Create Event", but before calling its "Begin Step Event" for the first time.
+     */
+    protected "Start Event"?(): void | Coroutine;
+
     /*
     "user_event_0"
     "user_event_1"

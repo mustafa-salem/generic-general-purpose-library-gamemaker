@@ -1,6 +1,12 @@
+import { DisallowMultipleComponent } from "@gamemaker/Decorators/DisallowMultipleComponent";
 import { Vector3 } from "../data-types/Vector3";
+import { Component } from "@gamemaker/game-objects/Component";
 
-export class Transform {
+/**
+ * 
+ */
+@DisallowMultipleComponent
+export class Transform extends Component {
     
     #position: Vector3 = new Vector3(0, 0, 0);
     #rotation: Vector3 = new Vector3(0, 0, 0);

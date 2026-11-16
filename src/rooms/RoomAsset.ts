@@ -29,7 +29,7 @@ export class RoomAsset {
     };
     
     public get_x_dimension(): number {
-        return gamemaker_room_get_x_dimension();
+        return 0;
     };
     
     public get_y_dimension(): number {
@@ -43,12 +43,10 @@ export class RoomAsset {
 
     public attach_eventhandler(parameters): this {
         parameters.room = this;
-        gamemaker_room_attach_eventhandler(parameters);
         return this;
     };
     
     public trigger_event(_event): this {
-        gamemaker_room_trigger_event({ room: this, event: _event });
         return this;
     };
 

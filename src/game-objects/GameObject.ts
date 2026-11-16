@@ -27,6 +27,28 @@ export class GameObject {
         instance_destroy();
     }
 
+    /**
+     * instance_activate_all
+     * instance_activate_object
+     * instance_activate_region
+     * instance_activate_layer
+     * @param gameObject 
+     */
+    public static activate(gameObject: GameObject): void {
+
+    }
+
+    /**
+     * instance_deactivate_all
+     * instance_deactivate_object
+     * instance_deactivate_region
+     * instance_deactivate_layer
+     * @param gameObject 
+     */
+    public static deactivate(gameObject: GameObject): void {
+
+    }
+
     constructor() {
 
     }

@@ -45,7 +45,7 @@ return undefined;
 
 When a sound is to be played
 ```
-SoundAssetRegistry.lookup(snd_bell).play()
+SoundFactory.play(snd_bell);
 ```
 
 ### Text

@@ -298,7 +298,7 @@ function scr_cutscene_loadstate() {
         }
     }
     for (let i = 0; i < array_length_1d(masterArray); i++) { variable_instance_set(id, masterArray[i], myVar[i]) }
-    Application.standardCamera.set_viewposition({ x: remCameraX, y: remCameraY })
+    CameraManager.StandardCamera.set_viewposition({ x: remCameraX, y: remCameraY })
     GameObject.destroy({ instance : [obj_panner, obj_move_actor, obj_move_to_point, InstanceShake, Dialoguer, typewriter_object, dialogue_face_object, obj_jump_to_point, obj_stickto, obj_lerpvar] })
     screen_shake_effect_destroy()
     loadedState = 1
@@ -309,8 +309,8 @@ function scr_cutscene_loadstate() {
 function scr_cutscene_savestate() {
     masterArray = variable_instance_get_names(id)
     for (let i = 0; i < array_length_1d(masterArray); i++) { myVar[i] = variable_instance_get(id, masterArray[i]) }
-    remCameraX = Application.standardCamera.view.position.x
-    remCameraY = Application.standardCamera.view.position.y
+    remCameraX = CameraManager.StandardCamera.view.position.x
+    remCameraY = CameraManager.StandardCamera.view.position.y
     for (let i = 0; i < 20; i++) {
         actorSaved[i] = 0
         if (instance_exists(actor_id[i])) {
@@ -617,9 +617,9 @@ function scr_cutscene_commands() {
         if (command_arg1[i] == "free") { deltarune_get_overworldbgm().stop() }
         if (command_arg1[i] == "pause") { deltarune_get_overworldbgm().pause() }
         if (command_arg1[i] == "resume") { deltarune_get_overworldbgm().resume() }
-        if (command_arg1[i] == "init") { SoundAssetRegistry.lookup().play({ command_arg2[i] }) }
-        if (command_arg1[i] == "initplay") { SoundAssetRegistry.lookup().play({ command_arg2[i] }) }
-        if (command_arg1[i] == "initloop") { SoundAssetRegistry.lookup().play({ command_arg2[i], loop : true }) }
+        if (command_arg1[i] == "init") { SoundFactory.play({ command_arg2[i] }) }
+        if (command_arg1[i] == "initplay") { SoundFactory.play({ command_arg2[i] }) }
+        if (command_arg1[i] == "initloop") { SoundFactory.play({ command_arg2[i], loop : true }) }
         if (command_arg1[i] == "volume") { gamemaker_sound_set_gain(deltarune_get_overworldbgm(), command_arg2[i], command_arg3[i]) }
         if (command_arg1[i] == "pitch") { gamemaker_sound_set_pitch(deltarune_get_overworldbgm(), command_arg2[i]) }
         if (command_arg1[i] == "pitchtime") { gamemaker_sound_set_pitch(deltarune_get_overworldbgm(), command_arg2[i], command_arg3[i]) }
@@ -647,7 +647,7 @@ function scr_cutscene_commands() {
         if (!instant) {
             scr_pan(command_arg1[i], command_arg2[i], command_arg3[i])
         } else {
-            Application.standardCamera.set_viewposition({ x: Application.standardCamera.view.position.x + command_arg1[i] * command_arg3[i], y : Application.standardCamera.view.position.y + command_arg2[i] * command_arg3[i] })
+            CameraManager.StandardCamera.set_viewposition({ x: CameraManager.StandardCamera.view.position.x + command_arg1[i] * command_arg3[i], y : CameraManager.StandardCamera.view.position.y + command_arg2[i] * command_arg3[i] })
         }
     }
 
@@ -655,7 +655,7 @@ function scr_cutscene_commands() {
         if (!instant) {
             scr_pan_lerp(command_arg1[i], command_arg2[i], command_arg3[i])
         } else {
-            Application.standardCamera.set_viewposition({ x: command_arg1[i], y: command_arg2[i] })
+            CameraManager.StandardCamera.set_viewposition({ x: command_arg1[i], y: command_arg2[i] })
         }
     }
 
@@ -663,7 +663,7 @@ function scr_cutscene_commands() {
         scr_pan_to_obj(command_arg1[i], command_arg2[i])
         if (instant) {
             for (const instance of Component.findInstances(obj_panner)) {
-                Application.standardCamera.set_viewposition({ x: finalx, y: finaly })
+                CameraManager.StandardCamera.set_viewposition({ x: finalx, y: finaly })
                 GameObject.destroy(this.gameObject);
             }
         }
@@ -886,16 +886,7 @@ class GameMakerCommandSequence {
         __gamemaker_commandsequence_add_command(parameters)
         return this
     }
-
-    /// Adds a wait command onto the chain.
-    /// ---
-    /// `parameters.seconds` The amount of seconds to wait.
-    /// `parameters.condition` The condition to wait for to be true.
-    /// @returns {Struct} this
-    static add_wait(parameters = {}) {
-        return this
-    }
-
+    
     /// Starts execution.
     /// @returns {Struct} this
     static start(parameters = {}) {
@@ -948,7 +939,7 @@ protected override "Create Event"(): void {
     cs_wait_dialogue = 0
     cs_wait_custom = 0
     cs_wait_box = -1
-    private.dialoguer = 438438943
+    const dialoguer = 438438943
     kill_actors = 0
     loadedState = 0
     instant = 0
