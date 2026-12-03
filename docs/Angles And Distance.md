@@ -12,9 +12,9 @@
 
 | GameMaker Language | TypeScript |
 | - | - |
-| `degtorad()` | `` |
-| `radtodeg()` | `` |
-| `point_direction()` | `` |
+| `degtorad()` | `Trigonometry.Deg2Rad` |
+| `radtodeg()` | `Trigonometry.Rad2Deg` |
+| `point_direction()` | in degrees? the angle of a vector defined by two points against the room axis |
 | `angle_difference()` | `` |
 
 | GameMaker Language | TypeScript |
@@ -28,7 +28,7 @@
 
 | GameMaker Language | TypeScript |
 | - | - |
-| `dot_product()` | `` |
-| `dot_product_3d()` | `` |
+| `dot_product()` | `Vector3.dot()` |
+| `dot_product_3d()` | `Vector3.dot()` |
 | `dot_product_normalised()` | `` |
 | `dot_product_3d_normalised()` | `` |

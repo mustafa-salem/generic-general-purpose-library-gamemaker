@@ -4,8 +4,8 @@
 
 | GameMaker Language | TypeScript |
 | - | - |
-| `gpu_get_blendenable` | `GPUControl.blendenable` |
-| `gpu_set_blendenable` | `GPUControl.blendenable` |
+| `gpu_get_blendenable` | `RenderingManager.blendenable` |
+| `gpu_set_blendenable` | `RenderingManager.blendenable` |
 | `gpu_get_ztestenable` | `` |
 | `gpu_set_ztestenable` | `` |
 | `gpu_get_zfunc` | `` |
@@ -19,7 +19,7 @@
 | `gpu_get_cullmode` | `` |
 | `gpu_set_cullmode` | `` |
 | `gpu_get_blendmode` | `` |
-| `gpu_set_blendmode` | `GPUControl.blendmode` |
+| `gpu_set_blendmode` | `RenderingManager.blendmode` |
 | `gpu_get_blendmode_ext` | `` |
 | `gpu_set_blendmode_ext` | `` |
 | `gpu_get_blendmode_ext_sepalpha` | `` |

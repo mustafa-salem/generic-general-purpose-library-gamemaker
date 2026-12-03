@@ -19,8 +19,6 @@ gamemaker_object(ingame_entity_object)
     ingame_entity.trigger_event("Draw Event");
 }})
 
-/// ingameevent_find
-
 gamemaker_object(ingameevent_construct_object)
 /**
  * 

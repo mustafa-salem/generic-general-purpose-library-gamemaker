@@ -1,0 +1,1 @@
+type StandardClassDecorator = <T extends abstract new (...args: any[]) => any>(target: T, context: ClassDecoratorContext<T>) => T | void;

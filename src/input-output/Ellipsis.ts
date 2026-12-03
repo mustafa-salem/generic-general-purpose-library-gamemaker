@@ -141,7 +141,7 @@ function scr_draw_circle_width(argument0, argument1, argument2, argument3) {
         draw_circle(argument2, argument2, argument2, 0)
         gpu_set_blendmode(bm_subtract)
         draw_circle(argument2, argument2, (argument2 - argument3), 0)
-        GPUControl.blendmode = ({ blendmode : BlendMode.Default })
+        RenderingManager.blendmode = ({ blendmode : BlendMode.Default })
         gamemaker_rendertarget_reset_surface()
     }
 

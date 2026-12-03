@@ -1,9 +1,11 @@
-import { Layer } from "./Layer";
+import { Layer } from "@gamemaker/rooms/Layer";
 
 /**
  * 
  */
 export class RoomInstance {
+
+    public name: string = "";
 
     /**
      * Whether the targeted room is persistent.

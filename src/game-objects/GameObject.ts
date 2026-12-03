@@ -13,7 +13,7 @@ export class GameObject {
      * Creates a game object instance with an instance of the provided component attached.
      * @returns The attached component instance.
      */
-    public static instantiate<T extends Component>(component: { new(): T }): T {
+    public static instantiate<T extends Component | GameObject>(component: { new(): T }): T {
         return new component();
     }
 

@@ -6,7 +6,6 @@ import { Component } from "./Component";
  */
 export class RigidBody extends Component {
 
-    // friction
     public gravity: number;
     public gravity_direction: number;
     public speed: number;
@@ -31,7 +30,7 @@ export class RigidBody extends Component {
     }
 
     /**
-     * 
+     * friction
      */
     public get linearDamping(): number {
         return 0;

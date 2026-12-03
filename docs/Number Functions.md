@@ -3,10 +3,10 @@
 | GameMaker Language | TypeScript |
 | - | - |
 | `choose()` | `Random.choose()` |
-| `random()` | `` |
+| `random()` | `Random.range()` |
 | `random_range()` | `Random.range()` |
-| `irandom()` | `` |
-| `irandom_range()` | `` |
+| `irandom()` | `Random.integer()` |
+| `irandom_range()` | `Random.integer()` |
 | `random_set_seed()` | `` |
 | `random_get_seed()` | `` |
 | `randomise()` | `` |
@@ -16,7 +16,7 @@
 | `round()` | `Math.round()` |
 | `frac()` | `x % 1` |
 | `abs()` | `Math.abs()` |
-| `sign()` | `Math.sign()` |
+| `sign()` | `Math.sign` |
 | `floor()` | `Math.floor()` |
 | `ceil()` | `Math.ceil()` |
 | `min()` | `Math.min()` |

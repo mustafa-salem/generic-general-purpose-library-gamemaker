@@ -1,8 +1,9 @@
-import { BlendMode } from "./BlendMode";
+import { BlendMode } from "@gamemaker/input-output/BlendMode";
+
 /**
  * 
  */
-export class GPUControl {
+export class RenderingManager {
 
     public static get blendenable(): boolean {
         return gpu_get_blendenable();

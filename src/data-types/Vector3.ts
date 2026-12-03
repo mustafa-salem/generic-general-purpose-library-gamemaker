@@ -12,10 +12,9 @@ export class Vector3 {
      * {@link https://en.wikipedia.org/wiki/Polar_coordinate_system Polar Coordinate System}
      * Constructs a vector from polar coordinates.
      * @param radius 
-     * @param angle in degrees
-     * @returns 
+     * @param azimuth in degrees
      */
-    public static fromPolar(radius: number, angle: number): Vector3 {
+    public static fromPolar(radius: number, azimuth: number): Vector3 {
        return new Vector3(0, 0, 0);
     }
     
@@ -25,7 +24,6 @@ export class Vector3 {
      * @param radialDistance 
      * @param polarAngle 
      * @param azimuthalAngle 
-     * @returns 
      */
     public static fromSpherical(radialDistance: number, polarAngle: number, azimuthalAngle: number): Vector3 {
        return new Vector3(0, 0, 0);
@@ -67,47 +65,41 @@ export class Vector3 {
     public static cross(a: Vector3, b: Vector3): Vector3 {
 
     }
-
+    
+    /** The x component of the vector. */
+    public x: number = 0;
+    /** The y component of the vector. */
+    public y: number = 0;
+    /** The z component of the vector. */
+    public z: number = 0;
+    
     public constructor(x: number, y: number, z: number) {
         
-        this.#x = x;
-        this.#y = y;
-        this.#z = z;
+        this.x = x;
+        this.y = y;
+        this.z = z;
         
-    }
-    
-    #x: number = 0;
-    #y: number = 0;
-    #z: number = 0;
-    
-    public get x(): number {
-        return this.#x;
-    }
-    
-    public set x(x: number) {
-        this.#x = x;
-    }
-    
-    public get y(): number {
-        return this.#y;
-    }
-    
-    public set y(y: number) {
-        this.#y = y;
-    }
-    
-    public get z(): number {
-        return this.#y;
-    }
-    
-    public set z(y: number) {
-        this.#y = y;
     }
 
     /**
+     * The length of the vector.
      * magnitude
      */
     public get magnitude(): number {
+        return Math.hypot(this.x, this.y, this.z);
+    }
+
+    public set magnitude(magnitude: number) {
+
+        if (this.magnitude == 0) {
+            throw new Error("Cannot determine direction of a zero vector.");
+        }
+
+        const factor = magnitude / this.magnitude;
+
+        this.x *= factor;
+        this.y *= factor;
+        this.z *= factor;
 
     }
 

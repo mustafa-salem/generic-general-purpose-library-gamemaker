@@ -1,3 +1,6 @@
+/**
+ * 
+ */
 export class Colour {
 
     public static get Black(): Colour {
@@ -79,6 +82,14 @@ export class Colour {
     
 
     public static fromHEX(hexcode: string): Colour {
+        return new Colour();
+    }
+
+    public static fromHSV(h: number, s: number, v: number): Colour {
+        return new Colour();
+    }
+
+    public static fromRGB(r: number, g: number, b: number): Colour {
         return new Colour();
     }
 

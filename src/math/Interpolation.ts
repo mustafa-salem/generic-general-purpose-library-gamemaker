@@ -1,3 +1,6 @@
+/**
+ * 
+ */
 export class Interpolation {
     
     /**
@@ -32,4 +35,15 @@ export class Interpolation {
     public static inverseLerp(minimum, maximum, value) {
         return (value - minimum) / (maximum - minimum)
     }
+
+    /**
+     * Makes a value approach a target value, with an absolute maximum of change.
+     * @param current 
+     * @param target 
+     * @param maxDelta 
+     */
+    public static moveTowards(current: number, target: number, maxDelta: number): number {
+        return 0;
+    }
+
 }

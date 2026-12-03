@@ -299,8 +299,8 @@ function scr_cutscene_loadstate() {
     }
     for (let i = 0; i < array_length_1d(masterArray); i++) { variable_instance_set(id, masterArray[i], myVar[i]) }
     CameraManager.StandardCamera.set_viewposition({ x: remCameraX, y: remCameraY })
-    GameObject.destroy({ instance : [obj_panner, obj_move_actor, obj_move_to_point, InstanceShake, Dialoguer, typewriter_object, dialogue_face_object, obj_jump_to_point, obj_stickto, obj_lerpvar] })
-    screen_shake_effect_destroy()
+    GameObject.destroy({ instance : [obj_panner, obj_move_actor, obj_move_to_point, ShakeBehaviour, Dialoguer, typewriter_object, dialogue_face_object, obj_jump_to_point, obj_stickto, obj_lerpvar] })
+    GameObject.destroy(ScreenShakeBehaviour);
     loadedState = 1
     waiting = 0
     scr_cutscene_master_commands_initialize()
@@ -675,7 +675,7 @@ function scr_cutscene_commands() {
 
     if (_c == "shakex") {
         if (!instant) {
-            myshake = deltarune_screenshake_create()
+            myshake = GameObject.instantiate(ScreenShakeBehaviour)
             myshake.shakex = command_arg1[i]
             myshake.shakey = command_arg2[i]
             myshake.shakespeed = command_arg3[i]
@@ -684,7 +684,7 @@ function scr_cutscene_commands() {
 
     if (_c == "shakeobj") {
         if (!instant) {
-            create_shake_effect(command_actor[i])
+            command_actor[i].gameObject.attachComponent(ShakeBehaviour);
         }
     }
 

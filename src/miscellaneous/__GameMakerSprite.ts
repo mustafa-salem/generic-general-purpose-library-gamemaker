@@ -28,11 +28,11 @@ function draw_sprite_ext_glow() {
     var blend = (colour != Colour.White ? Colour.merge(argument[7], colour, glow) : argument[7])
     if (glow < 1) { draw_sprite_ext(argument[0], argument[1], argument[2], argument[3], argument[4], argument[5], argument[6], blend, argument[8]) }
     if (glow > 0) {
-        if (colour == Colour.White) { GPUControl.blendmode = (BlendMode.Additive) }
+        if (colour == Colour.White) { RenderingManager.blendmode = (BlendMode.Additive) }
         gpu_set_fog(true, colour, 0, 1)
         draw_sprite_ext(argument[0], argument[1], argument[2], argument[3], argument[4], argument[5], argument[6], argument[7], glow)
         gpu_set_fog(false, Colour.Black, 0, 0)
-        if (colour == Colour.White) { GPUControl.blendmode = (BlendMode.Default) }
+        if (colour == Colour.White) { RenderingManager.blendmode = (BlendMode.Default) }
     }
 }
 
@@ -43,8 +43,8 @@ function draw_sprite_ext_mode(argument0, argument1, argument2, argument3, argume
     var yy = argument3
     var xscale = argument4
     var yscale = argument5
-    var cosAngle = Math.cos(degtorad(argument6))
-    var sinAngle = Math.sin(degtorad(argument6))
+    var cosAngle = Math.cos(Trigonometry.Deg2Rad * argument6)
+    var sinAngle = Math.sin(Trigonometry.Deg2Rad * argument6)
     var tint = argument7
     var alpha = argument8
     var hskew = argument9
@@ -80,11 +80,11 @@ function draw_sprite_part_ext_glow() {
     var blend = (colour != Colour.White ? Colour.merge(argument[10], colour, glow) : argument[10])
     if (glow < 1) { draw_sprite_part_ext(argument[0], argument[1], argument[2], argument[3], argument[4], argument[5], argument[6], argument[7], argument[8], argument[9], blend, argument[11]) }
     if (glow > 0) {
-        if (colour == Colour.White) { GPUControl.blendmode = (BlendMode.Additive) }
+        if (colour == Colour.White) { RenderingManager.blendmode = (BlendMode.Additive) }
         gpu_set_fog(true, colour, 0, 1)
         draw_sprite_part_ext(argument[0], argument[1], argument[2], argument[3], argument[4], argument[5], argument[6], argument[7], argument[8], argument[9], argument[10], glow)
         gpu_set_fog(false, Colour.Black, 0, 0)
-        if (colour == Colour.White) { GPUControl.blendmode = (BlendMode.Default) }
+        if (colour == Colour.White) { RenderingManager.blendmode = (BlendMode.Default) }
     }
 }
 
@@ -139,8 +139,8 @@ function draw_sprite_skew_ext(argument0, argument1, argument2, argument3, argume
     var yy = argument3
     var xscale = argument4
     var yscale = argument5
-    var cosAngle = Math.cos(degtorad(argument6))
-    var sinAngle = Math.sin(degtorad(argument6))
+    var cosAngle = Math.cos(Trigonometry.Deg2Rad * argument6)
+    var sinAngle = Math.sin(Trigonometry.Deg2Rad * argument6)
     var tint = argument7
     var alpha = argument8
     var hskew = argument9
@@ -173,8 +173,8 @@ function draw_sprite_skew_ext_cute(argument0, argument1, argument2, argument3, a
     var yy = argument3
     var xscale = argument4
     var yscale = argument5
-    var cosAngle = Math.cos(degtorad(argument6))
-    var sinAngle = Math.sin(degtorad(argument6))
+    var cosAngle = Math.cos(Trigonometry.Deg2Rad * argument6)
+    var sinAngle = Math.sin(Trigonometry.Deg2Rad * argument6)
     var tint = argument7
     var alpha = argument8
     var hskew = argument9

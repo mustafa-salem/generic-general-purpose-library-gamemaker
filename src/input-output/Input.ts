@@ -1,74 +1,51 @@
 /// casts to Input Action
-function InputAction(value) {
-    return {};
-}
+/// function InputAction(value) {}
+/// DEFAULT_FILEPATH_SYSTEM_CONFIG_INPUT_GENERIC "controls.json"
 
-class InputAction {
+export class InputAction {
     
-    this.is_pressed() {
+    /// input_check_pressed
+    /// Checks whether the targeted action has been newly actived this frame.
+    /// `parameters.input` The input to target.
+    /// `parameters.player` The action to target.
+    /// @returns {Bool}
+    public get isPressed(): boolean {
+        return false;
+        var _pressed = InputPressed(parameters.input, parameters.player);
+        return _pressed;
+    }
 
-    };
+    public isLongPressed(): boolean {
+        return false;
+    }
 
-    this.is_long_pressed() {
+    /// Checks whether the Input Action is active; whether the verb is "active" i.e. a button is being held down, an analogue stick has been moved etc.
+    /// `parameters.action` The Input Action to target.
+    /// `parameters.player` The player to target. If not specified, player 0 is used
+    /// @returns {Bool}
+    public get isHeld(): boolean {
+        return false;
+        var _active = InputCheck(parameters.input, parameters.player);
+        return _active;
 
-    };
+    }
 
-    this.is_held() {
+    public get isReleased(): boolean {
+        return false;
+    }
 
-    };
+    public reset(): void {
 
-    this.is_released() {
-
-    };
+    }
 
 }
 
-/// Checks whether the Input Action is active; whether the verb is "active" i.e. a button is being held down, an analogue stick has been moved etc.
-/// ---
-/// `parameters.action` The Input Action to target.
-/// `parameters.player` The player to target. If not specified, player 0 is used
-/// @param {Struct} parameters The struct containing the arguments to pass to the function.
-/// @returns {Bool}
-function gamemaker_input_check(parameters) {
-    var _active = InputCheck(parameters.input, parameters.player);
-    return _active;
-}
-
-/// input_check_pressed
-/// Checks whether the targeted action has been newly actived this frame.
-/// ---
-/// `parameters.input` The input to target.
-/// `parameters.player` The action to target.
-/// @param {Struct} parameters The struct containing the arguments to pass to the function.
-/// @returns {Bool}
-function gamemaker_input_check_pressed(parameters) {
-    var _pressed = InputPressed(parameters.input, parameters.player);
-    return _pressed;
-}
-
-/// gamemaker_input_get_opposing_action_justpressed
-/// ---
-/// @param {Struct} parameters The struct containing the arguments to pass to the function.
-/// @returns {type}
 function gamemaker_input_opposing_pressed(parameters) {
     return InputOpposingPressed(parameters.negative_input, parameters.positive_input, parameters.player, parameters.most_recent);
 }
 
-/// 
-/// ---
-/// @param {Struct} parameters The struct containing the arguments to pass to the function.
-/// @param {type} parameters.name
-/// @returns {type}
-function gamemaker_input_verbcount(parameters = {}) {
-    return InputVerbCount();
-}
-
-/// 
-/// ---
-/// @param {Struct} parameters The struct containing the arguments to pass to the function.
 /// @param {type} command
 /// @param {type} [player]
-/// @returns {Undefined}
 function gamemaker_input_verb_consume(parameters = {}) {
     var _verbindex = parameters.input;
     var _playerindex = parameters.player;
@@ -76,9 +53,6 @@ function gamemaker_input_verb_consume(parameters = {}) {
     return;
 }
 
-/// 
-/// ---
-/// @param {Struct} parameters The struct containing the arguments to pass to the function.
 /// @param {string} input
 /// @param {integer} player
 /// @param {Bool} most_recent
@@ -87,61 +61,9 @@ function gamemaker_input_get_exclusive_active_name(parameters) {
     return
 }
 
-/// 
-/// ---
-/// @param {Struct} parameters The struct containing the arguments to pass to the function.
 /// @returns {string|undefined}
 function gamemaker_input_check_exclusive_pressed(parameters = {}) {
     return _return
-}
-
-/// 
-/// ---
-/// @param {Struct} parameters The struct containing the arguments to pass to the function.
-/// @returns {type}
-gamemaker_input_get_held_duration(parameters) {
-
-    if (parameters.units == "frames") {
-        <statement>
-    }
-
-    return _return
-}
-
-/// 
-/// ---
-/// @param {Struct} parameters The struct containing the arguments to pass to the function.
-function gamemaker_input_check_opposing(parameters) {
-    input_check_opposing(verbNegative, verbPositive, [playerIndex], [mostRecent])
-    input_check_opposing_repeat(verbNegative, verbPositive, [playerIndex], [mostRecent], [delay], [predelay])
-}
-
-function gamemaker_input_export_system_data(parameters) {
-    return input_system_export(parameters.stringify, parameters.prettify)
-}
-
-function gamemaker_input_import_system_data(parameters) {
-    input_system_import(parameters.system_data)
-}
-
-function reset_system_config_input_generic(arguments = {}) {
-    return INPUT_GENERIC.reset_system_config(arguments)
-}
-
-function gamemaker_input_system_serialize(parameters) {
-    if (parameters.filepath) {
-
-    }
-
-    return
-}
-
-function gamemaker_input_system_deserialize(parameters) {
-    if (parameters.filepath) {
-
-    }
-
-    return
 }
 
 function gamemaker_input_save_system_data_to_file() {
@@ -183,9 +105,9 @@ function gamemaker_input_load_system_data_from_file() {
             input_system_import(_incoming_data)
         }
     }
+    
 }
 
-/// 
 /// @param {Struct} default
 /// @param {type} left
 /// @param {type} right
@@ -193,12 +115,9 @@ function gamemaker_input_load_system_data_from_file() {
 /// @param {type} down
 /// @param {type} player
 /// @param {type} most_recent
-/// @returns {type}
 function gamemaker_input_get_direction_degrees() {
     input_direction(default, verbLeft, verbRight, verbUp, verbDown, [playerIndex], [mostRecent])
 }
-
-#macro DEFAULT_FILEPATH_SYSTEM_CONFIG_INPUT_GENERIC "controls.json"
 
 /*
 

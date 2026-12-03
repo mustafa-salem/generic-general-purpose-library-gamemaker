@@ -16,7 +16,7 @@ export class YarnExtendedFunctions {
     }});
     
     yarnspinner_define_function({ name: "random_get_integer", callable: function(argument0 = []) {
-        return irandom()
+        return Random.integer()
     }});
 
 }

@@ -1,7 +1,6 @@
 /*
 global.entrance; create; set_event; .get; add_tags; get_id; __object_gamemaker_roomcontroller
 gamemaker_room_exists
-gamemaker_room_get_name
 gamemaker_room_get_y_dimension
 gamemaker_room_set_dimensions
 gamemaker_room_get_entryway
@@ -51,26 +50,15 @@ export class RoomManager {
         return _room;
     }
 
-    /// Makes the game go to a room.
-    /// **NOTE:** If called, the rest of the current event will still be executed, but you cannot create non-persistent object instances for the rest of the event.
-    /// **NOTE:** Persistent object instances of persistent objects will have their object variables set, but instances make
-    /// persistent upon their creation will not.
-    /// **NOTE:** After the current Object Event is done running, the Room End Event is executed for each instance, and then if the room is non-persistent Clean Up for each non-persistent instance.
-    /// **NOTE:** `room` will not change until the Pre-Creation Code of the instances in the room to go to.
-    /// ---
-    /// `parameters.room` The room to target; it must be resolvable to a room.
-    /// @param {Struct} parameters The struct containing the arguments to pass to the function.
-    /// @returns {Undefined}
+    /**
+     * Makes the game go to a room.
+     * **NOTE:** If called, the rest of the current event will still be executed, but you cannot create non-persistent object instances for the rest of the event.
+     * **NOTE:** Persistent object instances of persistent objects will have their object variables set, but instances make
+     * persistent upon their creation will not.
+     * **NOTE:** After the current Object Event is done running, the Room End Event is executed for each instance, and then if the room is non-persistent Clean Up for each non-persistent instance.
+     * **NOTE:** `room` will not change until the Pre-Creation Code of the instances in the room to go to.
+     */
     public static gotoRoom() {
-        if (argument_count != 1) {
-            throw new ArgumentCountError($"'argument_count' must be 1, but is {argument_count}.");
-        }
-        if (typeof(parameters) != "struct") {
-            throw new InvalidArgumentException($"'parameters' must be a struct, but is a {typeof(parameters)} (value: {parameters}).");
-        }
-        if (!struct_exists(parameters, "room")) {
-            throw new InvalidArgumentException("'parameters.room' must be passed.");
-        }
         var _room = parameters["room"];
         room_goto(_room_handle);
         return;

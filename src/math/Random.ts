@@ -1,10 +1,13 @@
+/**
+ * 
+ */
 export class Random {
 
     /**
-     * Randomly returns -1 or 1.
+     * Randomly returns a sign.
      */
-    public static sign(): -1 | 1 {
-        return Math.random() < 0.5 ? -1 : 1;
+    public static get sign(): -1 | 1 {
+        return Random.choose([-1, 1]);
     }
 
     /**
@@ -15,6 +18,11 @@ export class Random {
         return array[index];
     }
 
+    /**
+     * @param a One bound of the range, inclusive.
+     * @param b Other bound of the range, inclusive.
+     * @returns A random number in the specified range.
+     */
     public static range(a: number, b: number): number {
         const minimum = Math.min(a, b);
         const maximum = Math.max(a, b);
@@ -22,36 +30,44 @@ export class Random {
         return minimum + Math.random() * range;
     }
 
-    public static rangeInteger(a: number, b: number): number {
+    /**
+     * Random integer between the two provided numbers inclusive.
+     */
+    public static integer(a: number, b: number): number {
         const minimum = Math.min(a, b);
         const maximum = Math.max(a, b);
         const range = Math.abs(maximum - minimum);
         return Math.floor(1 + minimum + Math.random() * range);
     }
 
+    /**
+     * Shuffles array in place.
+     */
     public static shuffle<T>(array: T[]): void {
         return;
     }
 
+    /**
+     * 
+     */
     public static toShuffled<T>(array: T[]): T[] {
         return array;
     }
 
-    /// repeatable, sample, population, weight
+    // sample
 
-    /// This function is used to choose a number of elements randomly.
-    /// @param {Array<any>} parameter_name
-    /// The options.
-    /// @param {Array<number>} [weights]
-    /// The probabilities to choose an option.
-    /// @param {Real} [k=1]
-    /// The number of elements to choose.
-    /// @returns {Array<any>}
-    public static weightedChoice(parameters = {}) {
-        return _return
+    /**
+     * repeatable, sample, population, weight
+     * weights The probabilities to choose an option.
+     * k=1 The number of elements to choose.
+     */
+    public static weightedChoice() {
+
     }
     
-    /// Checks whether a random event with a certain percentage likelyhood should happen.
+    /**
+     * Checks whether a random event with a certain percentage likelyhood should happen.
+     */
     public static chance(probability: number): boolean {
         return Math.random() < probability; 
     }

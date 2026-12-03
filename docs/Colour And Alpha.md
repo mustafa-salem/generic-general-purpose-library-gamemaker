@@ -34,9 +34,9 @@
 
 | GameMaker Language | TypeScript |
 | - | - |
-| `make_colour_hsv` | `` |
-| `make_colour_rgb` | `` |
-| `merge_colour` | `` |
+| `make_colour_hsv` | `Colour.fromHSV` |
+| `make_colour_rgb` | `Colour.fromRGB` |
+| `merge_colour` | `Colour.merge` |
 
 | GameMaker Language | TypeScript |
 | - | - |
